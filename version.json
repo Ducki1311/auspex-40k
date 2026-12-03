@@ -1,8 +1,8 @@
 {
   "app": "Auspex 40k",
-  "appVersion": "2026-11-21 (v18.39)",
+  "appVersion": "2026-12-03 (v18.40)",
   "dataVersion": "2026.11.10",
-  "updated": "2026-11-21T21:00:00+01:00",
+  "updated": "2026-12-03T23:30:00+01:00",
   "edition": "11th",
   "source": {
     "name": "BSData/wh40k-11e",
@@ -25,6 +25,14 @@
     "enhancements": 815
   },
   "changes": [
+    {
+      "faction": "Alle",
+      "unit": "Turnier-Meta",
+      "field": "Meta-Verlauf",
+      "old": "Nur der aktuelle Stand der Fraktionen",
+      "new": "Neuer Knopf „Verlauf“ am Fraktionsabzeichen: Siegquote je Woche als Diagramm, dazu die Fraktionen mit der größten Bewegung (nur Zahlen aus dem Meta-Abgleich)",
+      "source": "meta-weights.json (history)"
+    },
     {
       "faction": "Alle",
       "unit": "Listen-Generator",

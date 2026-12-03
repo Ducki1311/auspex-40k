@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jQsdirEzWupNP55WYrrzERS7hinm2kGgZGRaldXWhAk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a9v6zyJcJD7KYAgb77r+ArKTWEzzmPAV3ELRGZWQ+Pk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131416">
@@ -3223,6 +3223,13 @@
   </div>
 </div>
 
+<!-- Meta-Verlauf -->
+<div id="metaTrendModal" class="modal" data-modal>
+  <div class="modal-card max-w-lg p-5" role="dialog" aria-modal="true" aria-labelledby="metaTrendTitle">
+    <div id="metaTrendBody"></div>
+  </div>
+</div>
+
 <!-- Einheit bearbeiten (Bottom Sheet auf dem Handy) -->
 <div id="entrySheet" class="modal" data-modal>
   <div class="modal-card max-w-xl" role="dialog" aria-modal="true" aria-label="Einheit bearbeiten" data-en-aria="Edit unit">
@@ -3511,7 +3518,7 @@ function setLanguage(lang) {
   if (open.includes('detachmentModal')) renderDetachmentModal();
   if (open.includes('listsModal')) renderSavedLists();
   if (open.includes('shareModal')) openShare();
-  ['datasheetModal', 'errataModal', 'stratModal', 'exportModal', 'entrySheet'].forEach(id => { if (open.includes(id)) $(id).classList.remove('is-open'); });
+  ['datasheetModal', 'errataModal', 'metaTrendModal', 'stratModal', 'exportModal', 'entrySheet'].forEach(id => { if (open.includes(id)) $(id).classList.remove('is-open'); });
   if (!document.querySelector('[data-modal].is-open')) { document.body.style.overflow = ''; document.body.classList.remove('modal-open'); }
   saveState();
   toast(L('Sprache: Deutsch', 'Language: English'), 'ok');
@@ -3529,7 +3536,7 @@ function setLanguage(lang) {
  *  generatorTransportCap  Auto-Liste: höchstens so viele Transporter insgesamt (reine Generator-Heuristik, keine Regel)
  *  upgradeEnhancementUnits  "Upgrade"-Enhancements: max. Einheiten je Wahl
  * ========================================================================== */
-const APP_VERSION = '2026-11-21 (v18.39: Verbündeten-Grenze im Generator abgesichert)';
+const APP_VERSION = '2026-12-03 (v18.40: Meta-Verlauf je Fraktion)';
 
 
 const RULES = {
@@ -7382,7 +7389,7 @@ function renderFactionHero() {
       <div class="w-1 self-stretch rounded-full" style="background: linear-gradient(var(--faction), transparent)"></div>
       <div class="min-w-0">
         <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight">${esc(f.name)}</h1>
-        <p class="mt-1.5 flex flex-wrap gap-1.5 items-center">${codexBadge(f)}${typeof metaFactionBadgeHTML === 'function' ? metaFactionBadgeHTML(f.id) : ''}</p>
+        <p class="mt-1.5 flex flex-wrap gap-1.5 items-center">${codexBadge(f)}${typeof metaFactionBadgeHTML === 'function' ? metaFactionBadgeHTML(f.id) : ''}${typeof metaTrendButtonHTML === 'function' ? metaTrendButtonHTML(f.id) : ''}</p>
         <p class="text-sm mt-1 text-muted">${L(`${visible} Datenblätter${parent ? ` (inkl. ${esc(parent.name)})` : ''}, ${f.detachments.length} Detachments, ${owned} Einheiten in deiner Sammlung`, `${visible} datasheets${parent ? ` (incl. ${esc(parent.name)})` : ''}, ${f.detachments.length} Detachments, ${owned} units in your collection`)}</p>
         <button data-action="autobuild" class="btn btn-primary hero-gen">${uiIcon.bolt}<span>${L('Liste generieren', 'Generate list')}</span></button>
       </div>
@@ -8470,6 +8477,7 @@ function handleAction(action, el) {
   if (action.startsWith('ts-') || action === 'set-reserve') { tournamentAction(action, el); return; }
   if (action === 'export-format') { state.exportFormat = el.dataset.id; saveState(); doExport(); return; }
   if (action === 'errata') { openErrata(d.unit); return; }
+  if (action === 'meta-trend') { openMetaTrend(d.fid); return; }
   if (action === 'lang') { setLanguage(d.lang || (LANG === 'en' ? 'de' : 'en')); return; }
   const e = d.uid ? findEntry(d.uid) : null;
   const coll = collection();
@@ -11038,6 +11046,7 @@ function sanitizeMetaWeights(raw) {
     units,
     factions: sanitizeMetaFactions(raw.factions),
     dispositions: sanitizeMetaDisp(raw.dispositions),
+    history: sanitizeMetaHistory(raw.history),
   };
 }
 
@@ -11098,6 +11107,21 @@ function sanitizeMetaFactions(raw) {
       builds, top: top || tops[0] || null, tops, model: cleanPairModel(v.model) };
   }
   return out;
+}
+/** v18.40: Wochen-Verlauf der Fraktionen (nur Zahlen: Siege, Niederlagen, Spielerzahl) – streng geprüft */
+function sanitizeMetaHistory(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(-12).map(h => {
+    if (!h || typeof h.key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(h.key) || !h.factions || typeof h.factions !== 'object') return null;
+    const f = {};
+    for (const [id, v] of Object.entries(h.factions).slice(0, 60)) {
+      if (!META_ID.test(id) || !v || typeof v !== 'object') continue;
+      const w = metaNum(v.w, 0, 1e6), l = metaNum(v.l, 0, 1e6);
+      if (w == null || l == null) continue;
+      f[id] = { w, l, players: metaNum(v.players, 0, 1e5) || 0 };
+    }
+    return Object.keys(f).length ? { key: h.key, f } : null;
+  }).filter(Boolean);
 }
 function sanitizeMetaDisp(raw) {
   const out = {};
@@ -18960,6 +18984,63 @@ function metaFactionBadgeHTML(fid = state.factionId) {
   if (mf.share) parts.push(L(`${nf1(mf.share * 100)} % der Siegerlisten`, `${nf1(mf.share * 100)}% of winning lists`));
   if (mf.winRate != null && mf.games >= 40) parts.push(L(`${nf1(mf.winRate)} % Siegquote`, `${nf1(mf.winRate)}% win rate`));
   return `<span class="meta-tier tier-${tier || 'x'}" title="${esc(L('Turnier-Meta (Lexmechanic / Listhammer, wöchentlich aktualisiert)', 'Tournament meta (Lexmechanic / Listhammer, updated weekly)'))}">${tier ? `<b>${tier}</b>` : ''}${esc(parts.join(' · '))}</span>`;
+}
+
+/* ---------- v18.40: Meta-Verlauf (Siegquote je Woche) ---------- */
+function metaTrendSeries(fid) {
+  const hist = (META_STATE.data && META_STATE.data.history) || [];
+  const F = (META_STATE.data && META_STATE.data.factions) || {};
+  let id = fid;
+  if (!hist.some(h => h.f[id])) { const inh = F[fid] && F[fid].inherited; if (inh) id = inh; else { try { const g = (GAME_DATA.factions || []).find(z => z.id === fid); if (g && g.parent) id = g.parent; } catch (e) { /* egal */ } } }
+  return { id, pts: hist.map(h => { const v = h.f[id]; return v ? { key: h.key, w: v.w, l: v.l, players: v.players, rate: v.w + v.l >= 20 ? v.w / (v.w + v.l) * 100 : null } : null; }).filter(Boolean) };
+}
+function metaTrendButtonHTML(fid) {
+  const hist = (META_STATE.data && META_STATE.data.history) || [];
+  if (hist.length < 2 || metaTrendSeries(fid).pts.filter(p => p.rate != null).length < 2) return '';
+  return `<button type="button" data-action="meta-trend" data-fid="${esc(fid)}" class="meta-tier tier-x" style="cursor:pointer" aria-label="${esc(L('Meta-Verlauf anzeigen', 'Show meta trend'))}">📈 ${L('Verlauf', 'Trend')}</button>`;
+}
+function openMetaTrend(fid) {
+  const { id, pts } = metaTrendSeries(fid), ok = pts.filter(p => p.rate != null);
+  const g = (typeof GAME_DATA !== 'undefined' && GAME_DATA.factions || []).find(z => z.id === fid);
+  const name = g ? g.name : fid;
+  const fmtK = k => { const [, m, d] = k.split('-'); return LANG === 'en' ? `${m}/${d}` : `${d}.${m}.`; };
+  let svg = '';
+  if (ok.length >= 2) {
+    const W = 320, H = 170, pl = 34, pr = 10, pt = 12, pb = 26;
+    const lo = Math.floor(Math.min(...ok.map(p => p.rate), 45) / 5) * 5, hi = Math.ceil(Math.max(...ok.map(p => p.rate), 55) / 5) * 5;
+    const x = i => pl + (W - pl - pr) * (ok.length === 1 ? .5 : i / (ok.length - 1)), y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
+    const grid = []; for (let v = lo; v <= hi; v += 5) grid.push(`<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 50 ? '#a3a3a6' : '#2a2c31'}" stroke-width="1" ${v === 50 ? 'stroke-dasharray="4 3"' : ''}/><text x="${pl - 5}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#a3a3a6">${v}</text>`);
+    const path = ok.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.rate).toFixed(1)}`).join(' ');
+    svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L('Siegquote pro Woche', 'Win rate per week'))}" style="width:100%;height:auto">${grid.join('')}
+      <path d="${path}" fill="none" stroke="#c8323a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${ok.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.rate).toFixed(1)}" r="4" fill="#131416" stroke="#e0575e" stroke-width="2"/><text x="${x(i).toFixed(1)}" y="${(y(p.rate) - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#ecebe8">${nf1(p.rate)}</text><text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#a3a3a6">${fmtK(p.key)}</text>`).join('')}</svg>`;
+  }
+  const first = ok[0], last = ok[ok.length - 1], d = first && last ? last.rate - first.rate : 0;
+  const verdict = ok.length < 2 ? '' : Math.abs(d) < 1 ? L('stabil', 'stable') : d > 0 ? L(`steigend (+${nf1(d)} Punkte)`, `rising (+${nf1(d)} pts)`) : L(`fallend (${nf1(d)} Punkte)`, `falling (${nf1(d)} pts)`);
+  // Alle Fraktionen: größte Bewegung zwischen erster und letzter Woche
+  const hist = (META_STATE.data && META_STATE.data.history) || [];
+  const mv = [];
+  if (hist.length >= 2) {
+    const a = hist[0].f, b = hist[hist.length - 1].f;
+    for (const k of Object.keys(b)) if (a[k] && a[k].w + a[k].l >= 20 && b[k].w + b[k].l >= 20) {
+      const gf = (GAME_DATA.factions || []).find(z => z.id === k);
+      mv.push({ k, n: gf ? gf.name : k, d: b[k].w / (b[k].w + b[k].l) * 100 - a[k].w / (a[k].w + a[k].l) * 100 });
+    }
+    mv.sort((p, q) => q.d - p.d);
+  }
+  const row = m => `<li class="flex justify-between gap-2 text-sm"><span class="truncate">${esc(m.n)}</span><b class="${m.d >= 0 ? 'text-ok' : 'text-bad'}" style="color:${m.d >= 0 ? '#34c77b' : '#e0575e'}">${m.d >= 0 ? '+' : ''}${nf1(m.d)}</b></li>`;
+  $('metaTrendBody').innerHTML = `
+    <div class="flex items-start justify-between gap-3 mb-3">
+      <div class="min-w-0"><h2 id="metaTrendTitle" class="font-display text-lg font-semibold leading-tight">📈 ${esc(name)}</h2>
+        <p class="text-xs text-muted">${L('Siegquote pro Woche im Turnier', 'Tournament win rate per week')}${verdict ? ' · ' + verdict : ''}</p></div>
+      <button data-action="close-modal" class="text-muted hover:text-white text-2xl leading-none" aria-label="${L('Schließen', 'Close')}">×</button>
+    </div>
+    ${svg || `<p class="text-sm text-muted">${L('Noch zu wenige Wochen mit genug Spielen für einen Verlauf.', 'Not enough weeks with enough games for a trend yet.')}</p>`}
+    ${ok.length ? `<p class="text-xs text-muted mt-2">${L(`${ok.reduce((s, p) => s + p.w + p.l, 0)} Spiele in ${ok.length} Wochen · gestrichelt = 50 %`, `${ok.reduce((s, p) => s + p.w + p.l, 0)} games over ${ok.length} weeks · dashed = 50%`)}</p>` : ''}
+    ${mv.length >= 4 ? `<h3 class="font-display font-semibold text-sm mt-4 mb-1">${L('Größte Bewegung (Punkte seit', 'Biggest movers (points since')} ${fmtK(hist[0].key)})</h3>
+      <div class="grid grid-cols-2 gap-x-6"><div><p class="text-xs text-muted mb-1">${L('Steigt', 'Rising')}</p><ul class="space-y-0.5">${mv.slice(0, 4).map(row).join('')}</ul></div>
+      <div><p class="text-xs text-muted mb-1">${L('Fällt', 'Falling')}</p><ul class="space-y-0.5">${mv.slice(-4).reverse().map(row).join('')}</ul></div></div>` : ''}`;
+  openModal('metaTrendModal');
 }
 
 /* v18.31: Ausrüstung der Siegerlisten übernehmen – je Einheit die häufigste Ausrüstung des aktiven Sieger-Builds,
