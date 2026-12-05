@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a9v6zyJcJD7KYAgb77r+ArKTWEzzmPAV3ELRGZWQ+Pk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lNxElHs7Pfd8RMzj//EXL/FCbhJCZqy8sRdUD7zyabc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131416">
@@ -2587,6 +2587,16 @@
   .cat-row-add.btn-primary { background: transparent; color: var(--accent-hi, var(--accent)); border: 1px solid var(--accent); box-shadow: none; }
   .cat-row-add.btn-primary:active { background: var(--accent); color: var(--on-accent, #fff); }
   .cat-row-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* v18.41: Handy – Kopfzeile und Kopfbereich kompakter */
+  @media (max-width: 639px) {
+    .app-bar .hdr-lbl { display: none; }
+    .hero-codex { display: none; }
+    .hero-own0 { display: none; }
+    .hero-gen { margin-top: .6rem; }
+    #factionHero .x-fav { margin-top: .5rem; padding-left: 1.25rem; }
+    #factionHero { margin-bottom: .75rem; }
+  }
+  @media (min-width: 640px) { .hero-codex { display: contents; } }
   .hero-gen { margin-top: .85rem; gap: .5rem; min-height: 48px; padding-inline: 1.1rem; font-size: .95rem; }
   @media (min-width: 1024px) { .hero-gen { display: none; } }
   .sys-hud.is-compact .sys-full { display: none; }
@@ -3536,7 +3546,7 @@ function setLanguage(lang) {
  *  generatorTransportCap  Auto-Liste: höchstens so viele Transporter insgesamt (reine Generator-Heuristik, keine Regel)
  *  upgradeEnhancementUnits  "Upgrade"-Enhancements: max. Einheiten je Wahl
  * ========================================================================== */
-const APP_VERSION = '2026-12-03 (v18.40: Meta-Verlauf je Fraktion)';
+const APP_VERSION = '2026-12-05 (v18.41: kompaktere Handy-Ansicht)';
 
 
 const RULES = {
@@ -7388,9 +7398,9 @@ function renderFactionHero() {
     <div class="flex items-start gap-4">
       <div class="w-1 self-stretch rounded-full" style="background: linear-gradient(var(--faction), transparent)"></div>
       <div class="min-w-0">
-        <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight">${esc(f.name)}</h1>
-        <p class="mt-1.5 flex flex-wrap gap-1.5 items-center">${codexBadge(f)}${typeof metaFactionBadgeHTML === 'function' ? metaFactionBadgeHTML(f.id) : ''}${typeof metaTrendButtonHTML === 'function' ? metaTrendButtonHTML(f.id) : ''}</p>
-        <p class="text-sm mt-1 text-muted">${L(`${visible} Datenblätter${parent ? ` (inkl. ${esc(parent.name)})` : ''}, ${f.detachments.length} Detachments, ${owned} Einheiten in deiner Sammlung`, `${visible} datasheets${parent ? ` (incl. ${esc(parent.name)})` : ''}, ${f.detachments.length} Detachments, ${owned} units in your collection`)}</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight">${esc(f.name)}</h1>
+        <p class="mt-1.5 flex flex-wrap gap-1.5 items-center"><span class="hero-codex">${codexBadge(f)}</span>${typeof metaFactionBadgeHTML === 'function' ? metaFactionBadgeHTML(f.id) : ''}${typeof metaTrendButtonHTML === 'function' ? metaTrendButtonHTML(f.id) : ''}</p>
+        <p class="text-sm mt-1 text-muted hero-stats">${L(`${visible} Datenblätter${parent ? ` (inkl. ${esc(parent.name)})` : ''} · ${f.detachments.length} Detachments`, `${visible} datasheets${parent ? ` (incl. ${esc(parent.name)})` : ''} · ${f.detachments.length} Detachments`)}<span class="${owned ? '' : 'hero-own0'}">${L(` · ${owned} Einheiten in deiner Sammlung`, ` · ${owned} units in your collection`)}</span></p>
         <button data-action="autobuild" class="btn btn-primary hero-gen">${uiIcon.bolt}<span>${L('Liste generieren', 'Generate list')}</span></button>
       </div>
     </div>`;
@@ -19007,7 +19017,7 @@ function openMetaTrend(fid) {
   let svg = '';
   if (ok.length >= 2) {
     const W = 320, H = 170, pl = 34, pr = 10, pt = 12, pb = 26;
-    const lo = Math.floor(Math.min(...ok.map(p => p.rate), 45) / 5) * 5, hi = Math.ceil(Math.max(...ok.map(p => p.rate), 55) / 5) * 5;
+    const lo = Math.floor(Math.min(...ok.map(p => p.rate), 45) / 5) * 5, hi = Math.ceil((Math.max(...ok.map(p => p.rate), 55) + 2.5) / 5) * 5;
     const x = i => pl + (W - pl - pr) * (ok.length === 1 ? .5 : i / (ok.length - 1)), y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
     const grid = []; for (let v = lo; v <= hi; v += 5) grid.push(`<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 50 ? '#a3a3a6' : '#2a2c31'}" stroke-width="1" ${v === 50 ? 'stroke-dasharray="4 3"' : ''}/><text x="${pl - 5}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#a3a3a6">${v}</text>`);
     const path = ok.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.rate).toFixed(1)}`).join(' ');

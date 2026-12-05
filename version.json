@@ -1,8 +1,8 @@
 {
   "app": "Auspex 40k",
-  "appVersion": "2026-12-03 (v18.40)",
+  "appVersion": "2026-12-05 (v18.41)",
   "dataVersion": "2026.11.10",
-  "updated": "2026-12-03T23:30:00+01:00",
+  "updated": "2026-12-05T11:30:00+01:00",
   "edition": "11th",
   "source": {
     "name": "BSData/wh40k-11e",
@@ -25,6 +25,14 @@
     "enhancements": 815
   },
   "changes": [
+    {
+      "faction": "Alle",
+      "unit": "Handy-Ansicht",
+      "field": "Kopfzeile und Kopfbereich",
+      "old": "Armee-Auswahl abgeschnitten, Kopfbereich mit drei Abzeichen und langer Zahlenzeile",
+      "new": "Kopfzeile nur mit Symbolen und voll lesbarer Armee-Auswahl, kompakterer Kopfbereich; Meta-Verlauf-Diagramm zeigt die höchste Zahl vollständig",
+      "source": "App-Oberfläche"
+    },
     {
       "faction": "Alle",
       "unit": "Turnier-Meta",
