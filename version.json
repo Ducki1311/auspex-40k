@@ -1,8 +1,8 @@
 {
   "app": "Auspex 40k",
-  "appVersion": "2026-12-05 (v18.41)",
+  "appVersion": "2026-12-06 (v18.42)",
   "dataVersion": "2026.11.10",
-  "updated": "2026-12-05T11:30:00+01:00",
+  "updated": "2026-12-06T21:00:00+01:00",
   "edition": "11th",
   "source": {
     "name": "BSData/wh40k-11e",

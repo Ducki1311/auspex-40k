@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lNxElHs7Pfd8RMzj//EXL/FCbhJCZqy8sRdUD7zyabc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XhuE8if8O1DxZWXX3sbNZwXp2xkS1+R9zTGnrtBf1lY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131416">
@@ -3546,7 +3546,7 @@ function setLanguage(lang) {
  *  generatorTransportCap  Auto-Liste: höchstens so viele Transporter insgesamt (reine Generator-Heuristik, keine Regel)
  *  upgradeEnhancementUnits  "Upgrade"-Enhancements: max. Einheiten je Wahl
  * ========================================================================== */
-const APP_VERSION = '2026-12-05 (v18.41: kompaktere Handy-Ansicht)';
+const APP_VERSION = '2026-12-06 (v18.42: Gegner-Modus im Generator)';
 
 
 const RULES = {
@@ -14623,6 +14623,13 @@ const EVO_META = {
   'anti-tank': { de: 'Anti-Tank', en: 'Anti-Tank', focus: 'anti-tank', weights: { antiTank: 3.5 } },
   scoring:    { de: 'Scoring',    en: 'Scoring',   focus: 'balanced',  weights: { mobility: 3.5, synergy: 1.2 } }
 };
+/* v18.42: Gegner-Modus – verschiebt die Gewichte der Evolution gegen einen Gegnertyp (Gewichtung, keine Simulation) */
+const EVO_OPP = {
+  none:   { de: 'Egal',            en: 'Any',          focus: null,        weights: {} },
+  armor:  { de: 'Fahrzeuge',       en: 'Vehicles',     focus: 'anti-tank', weights: { antiTank: 3.5, strength: 3.6 } },
+  elite:  { de: 'Elite',           en: 'Elite',        focus: 'anti-tank', weights: { antiTank: 3, strength: 4, squads: 2 } },
+  horde:  { de: 'Horde',           en: 'Horde',        focus: null,        weights: { squads: 3.6, mobility: 1.9, antiTank: 1.4 } }
+};
 /* v18.21: Rechentiefe – „Gründlich“ rechnet mehr Generationen mit größerer Population (findet etwas bessere Listen) */
 const EVO_QUALITY = {
   fast:     { de: 'Schnell',   en: 'Fast',     ga: { generations: 60, populationSize: 150, timeBudgetMs: 900 },  tDe: '≈ 1 s', tEn: '≈ 1 s' },
@@ -14713,6 +14720,10 @@ function evoSetupHTML(s) {
           ${Object.entries(EVO_QUALITY).map(([id, q]) => `<button type="button" role="radio" aria-checked="${(s.quality || 'normal') === id}" class="${(s.quality || 'normal') === id ? 'is-active' : ''}" data-action="evo-quality" data-value="${id}">${L(q.de, q.en)}<small style="display:block;opacity:.7;font-size:.68rem">${L(q.tDe, q.tEn)}</small></button>`).join('')}
         </div></div>
       ${evoExcludedHTML()}
+      <div class="evo-field"><span class="evo-label">${L('Gegner', 'Opponent')}</span>
+        <div class="evo-seg" role="radiogroup" aria-label="${L('Gegnertyp', 'Opponent type')}">
+          ${Object.entries(EVO_OPP).map(([id, m]) => `<button type="button" role="radio" aria-checked="${(s.evoOpp || 'none') === id}" class="${(s.evoOpp || 'none') === id ? 'is-active' : ''}" data-action="evo-opp" data-value="${id}">${L(m.de, m.en)}</button>`).join('')}
+        </div></div>
       <div class="evo-field"><span class="evo-label">Meta-Tuning</span>
         <div class="evo-seg" role="radiogroup" aria-label="Meta-Tuning">
           ${Object.entries(EVO_META).map(([id, m]) => `<button type="button" role="radio" aria-checked="${s.evoMeta === id}" class="${s.evoMeta === id ? 'is-active' : ''}" data-action="evo-meta" data-value="${id}">${L(m.de, m.en)}</button>`).join('')}
@@ -14765,13 +14776,13 @@ async function evoGenerate(variant = false) {
   if (s.source !== 'catalog' && !Object.values(collection() || {}).some(n => (+n || 0) > 0)) { s.source = 'catalog'; toast(L('Deine Sammlung ist leer – ich nutze den ganzen Katalog.', 'Your collection is empty – using the full catalogue.'), 'info'); }
   evoBusy = true;
   const meta = EVO_META[s.evoMeta];
-  s.metaFocus = meta.focus;
+  s.metaFocus = (EVO_OPP[s.evoOpp] || {}).focus || meta.focus;
   evoOverlay(true);
   const t0 = Date.now();
   try {
     const res = await runEvolutionAutoList({
       limit: s.limit, seed: s.seed,
-      ga: { ...(EVO_QUALITY[s.quality] || EVO_QUALITY.normal).ga, weights: meta.weights, detachmentId: s.evoDet || undefined }
+      ga: { ...(EVO_QUALITY[s.quality] || EVO_QUALITY.normal).ga, weights: { ...meta.weights, ...((EVO_OPP[s.evoOpp] || {}).weights || {}) }, detachmentId: s.evoDet || undefined }
     }, p => {
       if (p.phase === 'knapsack') { evoStep('ga', 'is-done'); evoStep('ks', 'is-run'); return; }
       const g = $('evoGen'); if (g) g.textContent = `${p.generation} / ${p.generations}`;
@@ -14914,6 +14925,7 @@ function evoAction(action, el) {
     case 'evo-usepersonal': s.usePersonal = s.usePersonal === false; break;
     case 'evo-mbuild': s.metaBuild = Number.isInteger(+d.value) ? +d.value : -1; if (s.metaBuild >= 0) s.evoDet = ''; break;
     case 'evo-meta': s.evoMeta = EVO_META[d.value] ? d.value : 'balanced'; break;
+    case 'evo-opp': s.evoOpp = EVO_OPP[d.value] ? d.value : 'none'; break;
     case 'evo-quality': s.quality = EVO_QUALITY[d.value] ? d.value : 'normal'; break;
     case 'evo-limit': s.limit = Math.round(+el.value / 50) * 50; break;
     case 'evo-generate': evoGenerate(false); return;
