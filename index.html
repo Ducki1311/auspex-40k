@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XhuE8if8O1DxZWXX3sbNZwXp2xkS1+R9zTGnrtBf1lY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2y8gZEz+KyXL3UXaPPR4j5g5IEgjHwTBsU0MlDlXhF4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131416">
@@ -3546,7 +3546,7 @@ function setLanguage(lang) {
  *  generatorTransportCap  Auto-Liste: höchstens so viele Transporter insgesamt (reine Generator-Heuristik, keine Regel)
  *  upgradeEnhancementUnits  "Upgrade"-Enhancements: max. Einheiten je Wahl
  * ========================================================================== */
-const APP_VERSION = '2026-12-06 (v18.42: Gegner-Modus im Generator)';
+const APP_VERSION = '2026-12-06 (v18.43: Gegner-Modus, fehlende Modelle)';
 
 
 const RULES = {
@@ -14806,6 +14806,20 @@ async function evoGenerate(variant = false) {
 }
 
 /* ---------------------------------------------------------------- Ergebnis */
+/** v18.43: Was fehlt in deiner Sammlung für den passenden Sieger-Build? (nur bei aktivem Inventory-Lock + Meta) */
+function evoMissingHTML() {
+  const st = state.autoList || {};
+  if (st.source === 'catalog' || st.useMeta === false || typeof metaCompareTop !== 'function') return '';
+  const top = metaCompareTop(army(), state.factionId); if (!top) return '';
+  const col = collection() || {}, need = {};
+  top.consensus.forEach(c => { need[c.u] = (need[c.u] || 0) + 1; });
+  const miss = Object.entries(need).map(([u, n]) => ({ u, n: n - (+col[u] || 0) })).filter(x => x.n > 0 && unitDef(x.u));
+  const dn = top.dets.map(id => { const d = faction().detachments.find(z => z.id === id); return d ? pickPlain(d.name) : null; }).filter(Boolean).join(' + ');
+  const head = `${L('Sieger-Build', 'Winning build')}${dn ? ' · ' + esc(dn) : ''}`;
+  if (!miss.length) return `<p class="evo-sub evo-pad">✓ ${head}: ${L('Du hast alle Konsens-Einheiten.', 'you own every consensus unit.')}</p>`;
+  return `<p class="evo-sub evo-pad">🧩 ${head}: ${L('dir fehlen', 'you are missing')} ${miss.slice(0, 8).map(x => `${x.n > 1 ? x.n + '× ' : ''}${esc(unitDef(x.u).name)}`).join(', ')}${miss.length > 8 ? ` +${miss.length - 8}` : ''}</p>`;
+}
+
 function evoResultHTML(r) {
   const list = army();
   const byUid = new Map(list.map(e => [e.uid, e]));
@@ -14868,6 +14882,7 @@ function evoResultHTML(r) {
           !dr.profiled ? L('Detachment ohne Keyword-Profil', 'Detachment without keyword profile')
             : L(`${Math.round(dr.coreShare * 100)} % der Kampf-Punkte passen${dr.primary ? ' (' + dr.primary.toUpperCase() + ')' : ''}`, `${Math.round(dr.coreShare * 100)}% of combat points fit${dr.primary ? ' (' + dr.primary.toUpperCase() + ')' : ''}`))}
       </section>
+      ${evoMissingHTML()}
       ${typeof alWhyHTML === 'function' ? alWhyHTML(r) : ''}
       ${typeof coachPanelHTML === 'function' ? coachPanelHTML(r) : ''}
       ${(r.knapsack?.steps || []).length ? `<p class="evo-sub evo-pad">🎯 Knapsack: ${r.knapsack.steps.map(x => esc(x.text)).join(' · ')}</p>` : ''}
