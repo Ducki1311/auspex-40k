@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-g/OIeVXYtZXCu4ZAyOfXhuRXnxmA8YcDLgvfKwcnaf4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-X08eNo6WSqG/SiUjVR6AhhqbUDIjlNqQhbbHBSeFFx4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131416">
@@ -3546,7 +3546,7 @@ function setLanguage(lang) {
  *  generatorTransportCap  Auto-Liste: höchstens so viele Transporter insgesamt (reine Generator-Heuristik, keine Regel)
  *  upgradeEnhancementUnits  "Upgrade"-Enhancements: max. Einheiten je Wahl
  * ========================================================================== */
-const APP_VERSION = '2026-12-06 (v18.44: Regelprüfung im Generator)';
+const APP_VERSION = '2026-12-11 (v18.45: Fracht-Kapazität abgesichert)';
 
 
 const RULES = {
@@ -6609,6 +6609,27 @@ function syncTransportCarrying(list = army()) {
     if (unitDef(e.unitId)?.role === 'transport') e.carrying = transportCargo(e, list).map(x => x.uid);
     else if ('carrying' in e) delete e.carrying;
   });
+}
+/** v18.45: Letzte Sicherung – keine Fracht über Transporter-Kapazität. Erst angeschlossene Anführer aussteigen lassen
+ *  (sie stehen dann allein), danach notfalls den größten Trupp. Fixierte Einträge bleiben unangetastet. */
+function fixCargoCapacity(list = army()) {
+  let fixed = 0;
+  list.filter(te => unitDef(te.unitId).role === 'transport').forEach(te => {
+    const tu = unitDef(te.unitId), cap = tu.transport && tu.transport.cap;
+    if (!cap) return;
+    for (let g = 0; g < 8; g++) {
+      const cargo = transportCargo(te, list);
+      if (cargo.reduce((a, c) => a + transportSpace(tu, c), 0) <= cap) break;
+      const rider = cargo.find(c => c.attachedTo && !c.locked);
+      if (rider) { rider.attachedTo = null; rider.embarkedIn = null; fixed++; continue; }
+      const sq = cargo.filter(c => !c.attachedTo && !c.locked).sort((a, b) => transportSpace(tu, b) - transportSpace(tu, a))[0];
+      if (!sq) break;
+      list.forEach(x => { if (x === sq || x.attachedTo === sq.uid) x.embarkedIn = null; });
+      fixed++;
+    }
+  });
+  if (fixed) list.forEach(e => { if (unitDef(e.unitId).role === 'transport') e.carrying = transportCargo(e, list).map(x => x.uid); });
+  return fixed;
 }
 /** Belegte Plätze einer Fracht im Transporter (Modelle × Platzfaktor, z. B. Terminatoren = 2) */
 function transportSpace(tu, e) {
@@ -13519,6 +13540,7 @@ class AuspexAutoListEngine {
       // Sekundärziel-Garantie nach allen Tauschrunden prüfen
       if (scorers() < SCORER_MIN) transportNotes.push(L(`Nur ${scorers()} Einheit(en) mit Infiltrators/Scouts/Fly/Bewegung > 10" im Pool bzw. Budget – Sekundärziele werden schwer.`,
         `Only ${scorers()} unit(s) with Infiltrators/Scouts/Fly/Move > 10" available in pool/budget – secondaries will be hard.`));
+      fixCargoCapacity(list);
       cleanupTransports();
       // carrying: Transporter → UIDs der Fracht (inkl. mitfahrender Anführer)
       list.forEach(e => {
@@ -14590,6 +14612,7 @@ async function runEvolutionAutoList(overrides = {}, onProgress) {
       isVictim: v => !keep.has(v.uid) && !v.enhancementId && !isCharUnit(unitDef(v.unitId)) && unitDef(v.unitId).role !== 'transport' && !v.embarkedIn
         && !list.some(y => y.embarkedIn === v.uid || y.attachedTo === v.uid) && entryPoints(v) <= 130 });
     tmp.forEach(e => { e.locked = true; });
+    fixCargoCapacity(list);
     out.points = armyPoints();
     out.picks.forEach(p => { p.locked = keep.has(p.uid); });
     out.locked = keep.size;
