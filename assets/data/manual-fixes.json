@@ -21,6 +21,42 @@
     "after": 2,
     "add": 30
    }
+  ],
+  "Adepta Sororitas/Celestian Insidiants": [
+   {
+    "after": 2,
+    "add": 10
+   }
+  ],
+  "Adepta Sororitas/Repentia Squad": [
+   {
+    "after": 2,
+    "add": 10
+   }
+  ],
+  "Astra Militarum/Militarum Tempestus Command Squad": [
+   {
+    "after": 2,
+    "add": 20
+   }
+  ],
+  "Death Guard/Malignant Plaguecaster": [
+   {
+    "after": 2,
+    "add": 10
+   }
+  ],
+  "Death Guard/Myphitic Blight-hauler": [
+   {
+    "after": 2,
+    "add": 10
+   }
+  ],
+  "Thousand Sons/Daemon Prince of Tzeentch with wings": [
+   {
+    "after": 2,
+    "add": 20
+   }
   ]
  },
  "sizes": {
@@ -103,7 +139,7 @@
   "Adeptus Mechanicus/Skitarii Vanguard": [
    {
     "models": 10,
-    "points": 85
+    "points": 80
    }
   ],
   "Imperial Knights/Canis Rex": [
@@ -121,7 +157,7 @@
   "Imperial Knights/Skitarii Vanguard": [
    {
     "models": 10,
-    "points": 85
+    "points": 80
    }
   ],
   "Space Marines/Spectrus Kill Team": [
@@ -643,10 +679,775 @@
      "en": "6 bikes + Attack Bike"
     }
    }
+  ],
+  "Adepta Sororitas/Castigator": [
+   {
+    "models": 1,
+    "points": 175
+   }
+  ],
+  "Adepta Sororitas/Dialogus": [
+   {
+    "models": 1,
+    "points": 30
+   }
+  ],
+  "Adepta Sororitas/Dogmata": [
+   {
+    "models": 1,
+    "points": 35
+   }
+  ],
+  "Adepta Sororitas/Dominion Squad": [
+   {
+    "models": 10,
+    "points": 100
+   }
+  ],
+  "Adepta Sororitas/Exorcist": [
+   {
+    "models": 1,
+    "points": 180
+   }
+  ],
+  "Adepta Sororitas/Imagifier": [
+   {
+    "models": 1,
+    "points": 45
+   }
+  ],
+  "Adepta Sororitas/Immolator": [
+   {
+    "models": 1,
+    "points": 110
+   }
+  ],
+  "Adepta Sororitas/Intranzia Fraye": [
+   {
+    "models": 1,
+    "points": 155
+   }
+  ],
+  "Adepta Sororitas/Mortifiers": [
+   {
+    "models": 1,
+    "points": 70
+   },
+   {
+    "models": 2,
+    "points": 140
+   }
+  ],
+  "Adepta Sororitas/Morvenn Vahl": [
+   {
+    "models": 1,
+    "points": 245
+   }
+  ],
+  "Adepta Sororitas/Paragon Warsuits": [
+   {
+    "models": 3,
+    "points": 185
+   }
+  ],
+  "Adepta Sororitas/Repentia Squad": [
+   {
+    "models": 5,
+    "points": 70
+   },
+   {
+    "models": 10,
+    "points": 150
+   }
+  ],
+  "Adepta Sororitas/Saint Celestine": [
+   {
+    "models": 3,
+    "points": 125
+   }
+  ],
+  "Adepta Sororitas/Sororitas Rhino": [
+   {
+    "models": 1,
+    "points": 75
+   }
+  ],
+  "Adepta Sororitas/Triumph of Saint Katherine": [
+   {
+    "models": 1,
+    "points": 260
+   }
+  ],
+  "Adeptus Mechanicus/Belisarius Cawl": [
+   {
+    "models": 1,
+    "points": 245
+   }
+  ],
+  "Adeptus Mechanicus/Corpuscarii Electro-Priests": [
+   {
+    "models": 5,
+    "points": 50
+   },
+   {
+    "models": 10,
+    "points": 100
+   }
+  ],
+  "Adeptus Mechanicus/Fulgurite Electro-Priests": [
+   {
+    "models": 5,
+    "points": 55
+   },
+   {
+    "models": 10,
+    "points": 110
+   }
+  ],
+  "Adeptus Mechanicus/Hastarii Exterminators": [
+   {
+    "models": 5,
+    "points": 90
+   }
+  ],
+  "Adeptus Mechanicus/Ironstrider Ballistarii": [
+   {
+    "models": 1,
+    "points": 85
+   },
+   {
+    "models": 2,
+    "points": 170
+   },
+   {
+    "models": 3,
+    "points": 265
+   }
+  ],
+  "Adeptus Mechanicus/Kastelan Robots": [
+   {
+    "models": 2,
+    "points": 150
+   },
+   {
+    "models": 4,
+    "points": 320
+   }
+  ],
+  "Adeptus Mechanicus/Kataphron Breachers": [
+   {
+    "models": 3,
+    "points": 130
+   },
+   {
+    "models": 6,
+    "points": 260
+   }
+  ],
+  "Adeptus Mechanicus/Onager Dunecrawler": [
+   {
+    "models": 1,
+    "points": 160
+   }
+  ],
+  "Adeptus Mechanicus/Skitarii Marshal": [
+   {
+    "models": 1,
+    "points": 30
+   }
+  ],
+  "Adeptus Mechanicus/Skorpius Disintegrator": [
+   {
+    "models": 1,
+    "points": 170
+   }
+  ],
+  "Adeptus Mechanicus/Sydonian Dragoons with radium jezzails": [
+   {
+    "models": 1,
+    "points": 50
+   },
+   {
+    "models": 2,
+    "points": 90
+   },
+   {
+    "models": 3,
+    "points": 130
+   }
+  ],
+  "Adeptus Mechanicus/Tech-Priest Enginseer": [
+   {
+    "models": 1,
+    "points": 65
+   }
+  ],
+  "Adeptus Mechanicus/Thulia Ghuld": [
+   {
+    "models": 1,
+    "points": 205
+   }
+  ],
+  "Agents of the Imperium/Callidus Assassin": [
+   {
+    "models": 1,
+    "points": 90
+   }
+  ],
+  "Agents of the Imperium/Culexus Assassin": [
+   {
+    "models": 1,
+    "points": 75
+   }
+  ],
+  "Agents of the Imperium/Eversor Assassin": [
+   {
+    "models": 1,
+    "points": 90
+   }
+  ],
+  "Agents of the Imperium/Exaction Squad": [
+   {
+    "models": 11,
+    "points": 80
+   }
+  ],
+  "Agents of the Imperium/Imperial Navy Breachers": [
+   {
+    "models": 10,
+    "points": 80
+   }
+  ],
+  "Agents of the Imperium/Sisters of Battle Immolator": [
+   {
+    "models": 1,
+    "points": 100
+   }
+  ],
+  "Agents of the Imperium/Sisters of Battle Squad": [
+   {
+    "models": 10,
+    "points": 90
+   }
+  ],
+  "Agents of the Imperium/Vigilant Squad": [
+   {
+    "models": 11,
+    "points": 75
+   }
+  ],
+  "Agents of the Imperium/Vindicare Assassin": [
+   {
+    "models": 1,
+    "points": 100
+   }
+  ],
+  "Astra Militarum/Cadian Shock Troops": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 130
+   }
+  ],
+  "Astra Militarum/Catachan Jungle Fighters": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 120
+   }
+  ],
+  "Astra Militarum/Commissar Yarrick": [
+   {
+    "models": 1,
+    "points": 130
+   }
+  ],
+  "Astra Militarum/Death Korps of Krieg": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 130
+   }
+  ],
+  "Astra Militarum/Hellhound": [
+   {
+    "models": 1,
+    "points": 105
+   }
+  ],
+  "Astra Militarum/Hippogriff AFV": [
+   {
+    "models": 1,
+    "points": 70
+   },
+   {
+    "models": 2,
+    "points": 130
+   }
+  ],
+  "Astra Militarum/Leman Russ Commander": [
+   {
+    "models": 1,
+    "points": 180
+   }
+  ],
+  "Astra Militarum/Militarum Tempestus Command Squad": [
+   {
+    "models": 5,
+    "points": 90
+   }
+  ],
+  "Astra Militarum/Rogal Dorn Battle Tank": [
+   {
+    "models": 1,
+    "points": 245
+   }
+  ],
+  "Astra Militarum/Rogal Dorn Commander": [
+   {
+    "models": 1,
+    "points": 275
+   }
+  ],
+  "Astra Militarum/Tempestus Scions": [
+   {
+    "models": 5,
+    "points": 70
+   },
+   {
+    "models": 10,
+    "points": 150
+   }
+  ],
+  "Astra Militarum/Ursula Creed": [
+   {
+    "models": 1,
+    "points": 70
+   }
+  ],
+  "Imperial Knights/Skitarii Marshal": [
+   {
+    "models": 1,
+    "points": 30
+   }
+  ],
+  "Chaos Knights/Knight Tyrant": [
+   {
+    "models": 1,
+    "points": 400
+   }
+  ],
+  "Chaos Space Marines/Plague Marines": [
+   {
+    "models": 5,
+    "points": 100
+   },
+   {
+    "models": 7,
+    "points": 125
+   },
+   {
+    "models": 10,
+    "points": 190
+   }
+  ],
+  "Chaos Space Marines/Rubric Marines": [
+   {
+    "models": 5,
+    "points": 105
+   },
+   {
+    "models": 10,
+    "points": 190
+   }
+  ],
+  "Death Guard/Blightlord Terminators": [
+   {
+    "models": 3,
+    "points": 115
+   },
+   {
+    "models": 5,
+    "points": 185
+   },
+   {
+    "models": 10,
+    "points": 390
+   }
+  ],
+  "Death Guard/Chaos Rhino": [
+   {
+    "models": 1,
+    "points": 85
+   }
+  ],
+  "Death Guard/Daemon Prince of Nurgle": [
+   {
+    "models": 1,
+    "points": 170
+   }
+  ],
+  "Death Guard/Great Unclean One": [
+   {
+    "models": 1,
+    "points": 255
+   }
+  ],
+  "Death Guard/Malignant Plaguecaster": [
+   {
+    "models": 1,
+    "points": 75
+   }
+  ],
+  "Death Guard/Mortarion": [
+   {
+    "models": 1,
+    "points": 390
+   }
+  ],
+  "Death Guard/Myphitic Blight-hauler": [
+   {
+    "models": 1,
+    "points": 105
+   },
+   {
+    "models": 2,
+    "points": 190
+   }
+  ],
+  "Death Guard/Nurglings": [
+   {
+    "models": 3,
+    "points": 40
+   },
+   {
+    "models": 6,
+    "points": 90
+   }
+  ],
+  "Death Guard/Plague Drones": [
+   {
+    "models": 3,
+    "points": 100
+   },
+   {
+    "models": 6,
+    "points": 200
+   }
+  ],
+  "Death Guard/Plague Marines": [
+   {
+    "models": 5,
+    "points": 100
+   },
+   {
+    "models": 7,
+    "points": 125
+   },
+   {
+    "models": 10,
+    "points": 190
+   }
+  ],
+  "Death Guard/Plaguebearers": [
+   {
+    "models": 10,
+    "points": 105
+   }
+  ],
+  "Death Guard/Poxwalkers": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 140
+   }
+  ],
+  "Death Guard/Rotigus": [
+   {
+    "models": 1,
+    "points": 270
+   }
+  ],
+  "Death Guard/Typhus": [
+   {
+    "models": 1,
+    "points": 105
+   }
+  ],
+  "Thousand Sons/Ahriman": [
+   {
+    "models": 1,
+    "points": 95
+   }
+  ],
+  "Thousand Sons/Chaos Vindicator": [
+   {
+    "models": 1,
+    "points": 175
+   }
+  ],
+  "Thousand Sons/Daemon Prince of Tzeentch": [
+   {
+    "models": 1,
+    "points": 185
+   }
+  ],
+  "Thousand Sons/Daemon Prince of Tzeentch with wings": [
+   {
+    "models": 1,
+    "points": 160
+   }
+  ],
+  "Thousand Sons/Exalted Sorcerer on Disc of Tzeentch": [
+   {
+    "models": 1,
+    "points": 85
+   }
+  ],
+  "Thousand Sons/Helbrute": [
+   {
+    "models": 1,
+    "points": 100
+   }
+  ],
+  "Thousand Sons/Heldrake": [
+   {
+    "models": 1,
+    "points": 160
+   }
+  ],
+  "Thousand Sons/Infernal Master": [
+   {
+    "models": 1,
+    "points": 100
+   }
+  ],
+  "Thousand Sons/Kairos Fateweaver": [
+   {
+    "models": 1,
+    "points": 285
+   }
+  ],
+  "Thousand Sons/Lord of Change": [
+   {
+    "models": 1,
+    "points": 310
+   }
+  ],
+  "Thousand Sons/Magnus the Red": [
+   {
+    "models": 1,
+    "points": 440
+   }
+  ],
+  "Thousand Sons/Pink Horrors": [
+   {
+    "models": 10,
+    "points": 105
+   }
+  ],
+  "Thousand Sons/Rubric Marines": [
+   {
+    "models": 5,
+    "points": 105
+   },
+   {
+    "models": 10,
+    "points": 190
+   }
+  ],
+  "Thousand Sons/Scarab Occult Terminators": [
+   {
+    "models": 5,
+    "points": 190
+   },
+   {
+    "models": 10,
+    "points": 425
+   }
+  ],
+  "Thousand Sons/Sorcerer": [
+   {
+    "models": 1,
+    "points": 95
+   }
+  ],
+  "Drukhari/Drazhar": [
+   {
+    "models": 1,
+    "points": 80
+   }
+  ],
+  "Drukhari/Hand of the Archon": [
+   {
+    "models": 10,
+    "points": 110
+   }
+  ],
+  "Drukhari/Kabalite Warriors": [
+   {
+    "models": 10,
+    "points": 100
+   }
+  ],
+  "Drukhari/Mandrakes": [
+   {
+    "models": 5,
+    "points": 75
+   },
+   {
+    "models": 10,
+    "points": 150
+   }
+  ],
+  "Drukhari/Razorwing Jetfighter": [
+   {
+    "models": 1,
+    "points": 155
+   }
+  ],
+  "Drukhari/Scourges with Shardcarbines": [
+   {
+    "models": 5,
+    "points": 70
+   }
+  ],
+  "Drukhari/Voidraven Bomber": [
+   {
+    "models": 1,
+    "points": 225
+   }
+  ],
+  "Genestealer Cults/Aberrants": [
+   {
+    "models": 5,
+    "points": 150
+   },
+   {
+    "models": 10,
+    "points": 300
+   }
+  ],
+  "Genestealer Cults/Abominant": [
+   {
+    "models": 1,
+    "points": 95
+   }
+  ],
+  "Genestealer Cults/Cadian Shock Troops": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 130
+   }
+  ],
+  "Genestealer Cults/Catachan Jungle Fighters": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 120
+   }
+  ],
+  "Genestealer Cults/Death Korps of Krieg": [
+   {
+    "models": 10,
+    "points": 65
+   },
+   {
+    "models": 20,
+    "points": 130
+   }
+  ],
+  "Genestealer Cults/Hellhound": [
+   {
+    "models": 1,
+    "points": 105
+   }
+  ],
+  "Genestealer Cults/Hippogriff AFV": [
+   {
+    "models": 1,
+    "points": 70
+   },
+   {
+    "models": 2,
+    "points": 130
+   }
+  ],
+  "Genestealer Cults/Leman Russ Commander": [
+   {
+    "models": 1,
+    "points": 180
+   }
+  ],
+  "Genestealer Cults/Patriarch": [
+   {
+    "models": 1,
+    "points": 85
+   }
+  ],
+  "Genestealer Cults/Primus": [
+   {
+    "models": 1,
+    "points": 75
+   }
+  ],
+  "Genestealer Cults/Purestrain Genestealers": [
+   {
+    "models": 5,
+    "points": 80
+   },
+   {
+    "models": 10,
+    "points": 150
+   }
+  ],
+  "Genestealer Cults/Rogal Dorn Battle Tank": [
+   {
+    "models": 1,
+    "points": 245
+   }
+  ],
+  "Genestealer Cults/Rogal Dorn Commander": [
+   {
+    "models": 1,
+    "points": 275
+   }
   ]
  },
  "enhancements": {
-  "Prescient Flash": 25
+  "Prescient Flash": 25,
+  "Symphonic Payload": 15,
+  "Necromechanic": 40,
+  "Malevolent Heraldry": 20,
+  "Blade of Celerity": 25,
+  "Blessing of the Dark Master": 30,
+  "Blasphemous Engine": 25,
+  "Host of the Hybridised Pox": 25,
+  "Rejuvenating Swarm": 30,
+  "Cornucophagus": 20,
+  "Lord of Forbidden Lore": 15,
+  "Diabolic Savant": 15,
+  "The Stave Abominus": 15,
+  "Curse of Life": 30
  },
  "stats_patch": {
   "Adepta Sororitas/Death Cult Assassins": {
@@ -3636,6 +4437,256 @@
    "Hunter-killer missile": {
     "sk": "3+",
     "d": "D3+3"
+   }
+  },
+  "Chaos Knights/Chaos Cerastus Knight Acheron": {
+   "Acheron flame cannon": {
+    "a": "D6+6",
+    "s": "10",
+    "ap": "-2",
+    "d": "2",
+    "sk": "N/A",
+    "r": "18\""
+   },
+   "➤ Reaper chainfist - strike": {
+    "a": "5",
+    "s": "14",
+    "ap": "-4",
+    "d": "6",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Reaper chainfist - sweep": {
+    "a": "15",
+    "s": "9",
+    "ap": "-3",
+    "d": "2",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Chaos Knights/Chaos Cerastus Knight Castigator": {
+   "➤ Tempest warblade - strike": {
+    "a": "5",
+    "s": "14",
+    "ap": "-4",
+    "d": "6",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Tempest warblade - sweep": {
+    "a": "15",
+    "s": "9",
+    "ap": "-3",
+    "d": "2",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Chaos Knights/Knight Desecrator": {
+   "➤ Reaper chainsword - strike": {
+    "a": "5",
+    "s": "14",
+    "ap": "-4",
+    "d": "6",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Reaper chainsword - sweep": {
+    "a": "15",
+    "s": "9",
+    "ap": "-3",
+    "d": "2",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Warpstrike claw - strike": {
+    "a": "5",
+    "s": "20",
+    "ap": "-3",
+    "d": "8",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Warpstrike claw - sweep": {
+    "a": "10",
+    "s": "10",
+    "ap": "-2",
+    "d": "3",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Chaos Knights/Knight Despoiler": {
+   "➤ Reaper chainsword - strike": {
+    "a": "5",
+    "s": "14",
+    "ap": "-4",
+    "d": "6",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Reaper chainsword - sweep": {
+    "a": "15",
+    "s": "9",
+    "ap": "-3",
+    "d": "2",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Warpstrike claw - strike": {
+    "a": "5",
+    "s": "20",
+    "ap": "-3",
+    "d": "8",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Warpstrike claw - sweep": {
+    "a": "10",
+    "s": "10",
+    "ap": "-2",
+    "d": "3",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Chaos Knights/Knight Ruinator": {
+   "Darkflame lance": {
+    "a": "D6+6",
+    "s": "8",
+    "ap": "-2",
+    "d": "2",
+    "sk": "N/A",
+    "r": "18\""
+   },
+   "➤ Fellbore - strike": {
+    "a": "5",
+    "s": "14",
+    "ap": "-3",
+    "d": "6",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "➤ Fellbore - sweep": {
+    "a": "10",
+    "s": "10",
+    "ap": "-2",
+    "d": "2",
+    "sk": "3+",
+    "r": "Melee"
+   },
+   "Terrorpulse missiles": {
+    "a": "D6+6",
+    "s": "10",
+    "ap": "-2",
+    "d": "2",
+    "sk": "3+",
+    "r": "18\""
+   }
+  },
+  "Chaos Knights/Knight Tyrant": {
+   "➤ Ectoplasma decimator - standard": {
+    "a": "D6+3",
+    "s": "9",
+    "ap": "-3",
+    "d": "2",
+    "sk": "3+",
+    "r": "36\""
+   },
+   "➤ Ectoplasma decimator - supercharge": {
+    "a": "D6+3",
+    "s": "10",
+    "ap": "-4",
+    "d": "3",
+    "sk": "3+",
+    "r": "36\""
+   },
+   "Darkflame cannon": {
+    "a": "D6+6",
+    "s": "10",
+    "ap": "-2",
+    "d": "2",
+    "sk": "N/A",
+    "r": "18\""
+   }
+  },
+  "Aeldari/Wraithknight": {
+   "Heavy Wraithcannon": {
+    "a": "2",
+    "s": "20",
+    "ap": "-4",
+    "d": "D6+4",
+    "sk": "3+",
+    "r": "36\""
+   },
+   "Suncannon": {
+    "a": "8",
+    "s": "10",
+    "ap": "-3",
+    "d": "3",
+    "sk": "3+",
+    "r": "48\""
+   }
+  },
+  "Aeldari/Wraithknight with Ghostglaive": {
+   "Heavy Wraithcannon": {
+    "a": "2",
+    "s": "20",
+    "ap": "-4",
+    "d": "D6+4",
+    "sk": "3+",
+    "r": "36\""
+   }
+  },
+  "Genestealer Cults/Aberrants": {
+   "Aberrant weapons": {
+    "a": "4",
+    "s": "7",
+    "ap": "-2",
+    "d": "2",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Genestealer Cults/Abominant": {
+   "Power sledgehammer": {
+    "a": "4",
+    "s": "12",
+    "ap": "-2",
+    "d": "D3+3",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Genestealer Cults/Acolyte Hybrids with Autopistols": {
+   "Heavy mining tool": {
+    "a": "3",
+    "s": "5",
+    "ap": "-2",
+    "d": "3",
+    "sk": "3+",
+    "r": "Melee"
+   }
+  },
+  "Genestealer Cults/Patriarch": {
+   "Patriarch's claws": {
+    "a": "5",
+    "s": "6",
+    "ap": "-2",
+    "d": "3",
+    "sk": "2+",
+    "r": "Melee"
+   }
+  },
+  "Genestealer Cults/Purestrain Genestealers": {
+   "Cult claws and talons": {
+    "a": "4",
+    "s": "6",
+    "ap": "-2",
+    "d": "1",
+    "sk": "2+",
+    "r": "Melee"
    }
   }
  },

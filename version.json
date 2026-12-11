@@ -2,7 +2,7 @@
   "app": "Auspex 40k",
   "appVersion": "2026-12-11 (v18.45)",
   "dataVersion": "2026.11.10",
-  "updated": "2026-12-06T21:00:00+01:00",
+  "updated": "2026-12-11T04:02:49+00:00",
   "edition": "11th",
   "source": {
     "name": "BSData/wh40k-11e",
@@ -25,6 +25,1214 @@
     "enhancements": 815
   },
   "changes": [
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Castigator",
+      "field": "Punkte",
+      "old": "1: 165",
+      "new": "1: 175",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Dialogus",
+      "field": "Punkte",
+      "old": "1: 40",
+      "new": "1: 30",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Dogmata",
+      "field": "Punkte",
+      "old": "1: 45",
+      "new": "1: 35",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Dominion Squad",
+      "field": "Punkte",
+      "old": "10: 90",
+      "new": "10: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Exorcist",
+      "field": "Punkte",
+      "old": "1: 175",
+      "new": "1: 180",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Imagifier",
+      "field": "Punkte",
+      "old": "1: 55",
+      "new": "1: 45",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Immolator",
+      "field": "Punkte",
+      "old": "1: 100",
+      "new": "1: 110",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Intranzia Fraye",
+      "field": "Punkte",
+      "old": "1: 135",
+      "new": "1: 155",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Mortifiers",
+      "field": "Punkte",
+      "old": "1: 70, 2: 130",
+      "new": "1: 70, 2: 140",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Morvenn Vahl",
+      "field": "Punkte",
+      "old": "1: 215",
+      "new": "1: 245",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Paragon Warsuits",
+      "field": "Punkte",
+      "old": "3: 165",
+      "new": "3: 185",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Repentia Squad",
+      "field": "Punkte",
+      "old": "5: 70, 10: 140",
+      "new": "5: 70, 10: 150",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Saint Celestine",
+      "field": "Punkte",
+      "old": "3: 135",
+      "new": "3: 125",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Sororitas Rhino",
+      "field": "Punkte",
+      "old": "1: 65",
+      "new": "1: 75",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Triumph of Saint Katherine",
+      "field": "Punkte",
+      "old": "1: 245",
+      "new": "1: 260",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Belisarius Cawl",
+      "field": "Punkte",
+      "old": "1: 220",
+      "new": "1: 245",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Corpuscarii Electro-Priests",
+      "field": "Punkte",
+      "old": "5: 60, 10: 120",
+      "new": "5: 50, 10: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Fulgurite Electro-Priests",
+      "field": "Punkte",
+      "old": "5: 65, 10: 130",
+      "new": "5: 55, 10: 110",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Hastarii Exterminators",
+      "field": "Punkte",
+      "old": "5: 100",
+      "new": "5: 90",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Ironstrider Ballistarii",
+      "field": "Punkte",
+      "old": "1: 80, 2: 160, 3: 250",
+      "new": "1: 85, 2: 170, 3: 265",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Kastelan Robots",
+      "field": "Punkte",
+      "old": "2: 150, 4: 300",
+      "new": "2: 150, 4: 320",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Kataphron Breachers",
+      "field": "Punkte",
+      "old": "3: 140, 6: 290",
+      "new": "3: 130, 6: 260",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Onager Dunecrawler",
+      "field": "Punkte",
+      "old": "1: 150",
+      "new": "1: 160",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Skitarii Marshal",
+      "field": "Punkte",
+      "old": "1: 35",
+      "new": "1: 30",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Skitarii Vanguard",
+      "field": "Punkte",
+      "old": "10: 85",
+      "new": "10: 80",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Skorpius Disintegrator",
+      "field": "Punkte",
+      "old": "1: 160",
+      "new": "1: 170",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Sydonian Dragoons with radium jezzails",
+      "field": "Punkte",
+      "old": "1: 55, 2: 95, 3: 140",
+      "new": "1: 50, 2: 90, 3: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Tech-Priest Enginseer",
+      "field": "Punkte",
+      "old": "1: 55",
+      "new": "1: 65",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adeptus Mechanicus",
+      "unit": "Thulia Ghuld",
+      "field": "Punkte",
+      "old": "1: 180",
+      "new": "1: 205",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Callidus Assassin",
+      "field": "Punkte",
+      "old": "1: 100",
+      "new": "1: 90",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Culexus Assassin",
+      "field": "Punkte",
+      "old": "1: 85",
+      "new": "1: 75",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Eversor Assassin",
+      "field": "Punkte",
+      "old": "1: 100",
+      "new": "1: 90",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Exaction Squad",
+      "field": "Punkte",
+      "old": "11: 90",
+      "new": "11: 80",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Imperial Navy Breachers",
+      "field": "Punkte",
+      "old": "10: 90",
+      "new": "10: 80",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Sisters of Battle Immolator",
+      "field": "Punkte",
+      "old": "1: 90",
+      "new": "1: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Sisters of Battle Squad",
+      "field": "Punkte",
+      "old": "10: 100",
+      "new": "10: 90",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Vigilant Squad",
+      "field": "Punkte",
+      "old": "11: 85",
+      "new": "11: 75",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Agents of the Imperium",
+      "unit": "Vindicare Assassin",
+      "field": "Punkte",
+      "old": "1: 110",
+      "new": "1: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Cadian Shock Troops",
+      "field": "Punkte",
+      "old": "10: 70, 20: 145",
+      "new": "10: 65, 20: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Catachan Jungle Fighters",
+      "field": "Punkte",
+      "old": "10: 70, 20: 135",
+      "new": "10: 65, 20: 120",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Commissar Yarrick",
+      "field": "Punkte",
+      "old": "1: 110",
+      "new": "1: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Death Korps of Krieg",
+      "field": "Punkte",
+      "old": "10: 70, 20: 135",
+      "new": "10: 65, 20: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Hellhound",
+      "field": "Punkte",
+      "old": "1: 115",
+      "new": "1: 105",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Hippogriff AFV",
+      "field": "Punkte",
+      "old": "1: 70, 2: 140",
+      "new": "1: 70, 2: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Leman Russ Commander",
+      "field": "Punkte",
+      "old": "1: 195",
+      "new": "1: 180",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Militarum Tempestus Command Squad",
+      "field": "Punkte",
+      "old": "5: 85",
+      "new": "5: 90",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Rogal Dorn Battle Tank",
+      "field": "Punkte",
+      "old": "1: 260",
+      "new": "1: 245",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Rogal Dorn Commander",
+      "field": "Punkte",
+      "old": "1: 290",
+      "new": "1: 275",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Tempestus Scions",
+      "field": "Punkte",
+      "old": "5: 75, 10: 150",
+      "new": "5: 70, 10: 150",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Ursula Creed",
+      "field": "Punkte",
+      "old": "1: 85",
+      "new": "1: 70",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Imperial Knights",
+      "unit": "Skitarii Marshal",
+      "field": "Punkte",
+      "old": "1: 35",
+      "new": "1: 30",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Imperial Knights",
+      "unit": "Skitarii Vanguard",
+      "field": "Punkte",
+      "old": "10: 85",
+      "new": "10: 80",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Tyrant",
+      "field": "Punkte",
+      "old": "1: 390",
+      "new": "1: 400",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Space Marines",
+      "unit": "Plague Marines",
+      "field": "Punkte",
+      "old": "5: 90, 7: 125, 10: 175",
+      "new": "5: 100, 7: 125, 10: 190",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Space Marines",
+      "unit": "Rubric Marines",
+      "field": "Punkte",
+      "old": "5: 115, 10: 210",
+      "new": "5: 105, 10: 190",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Blightlord Terminators",
+      "field": "Punkte",
+      "old": "3: 115, 5: 185, 10: 370",
+      "new": "3: 115, 5: 185, 10: 390",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Chaos Rhino",
+      "field": "Punkte",
+      "old": "1: 75",
+      "new": "1: 85",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Daemon Prince of Nurgle",
+      "field": "Punkte",
+      "old": "1: 185",
+      "new": "1: 170",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Great Unclean One",
+      "field": "Punkte",
+      "old": "1: 265",
+      "new": "1: 255",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Malignant Plaguecaster",
+      "field": "Punkte",
+      "old": "1: 60",
+      "new": "1: 75",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Mortarion",
+      "field": "Punkte",
+      "old": "1: 375",
+      "new": "1: 390",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Myphitic Blight-hauler",
+      "field": "Punkte",
+      "old": "1: 95, 2: 190",
+      "new": "1: 105, 2: 190",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Nurglings",
+      "field": "Punkte",
+      "old": "3: 45, 6: 90",
+      "new": "3: 40, 6: 90",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Plague Drones",
+      "field": "Punkte",
+      "old": "3: 110, 6: 220",
+      "new": "3: 100, 6: 200",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Plague Marines",
+      "field": "Punkte",
+      "old": "5: 90, 7: 125, 10: 175",
+      "new": "5: 100, 7: 125, 10: 190",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Plaguebearers",
+      "field": "Punkte",
+      "old": "10: 115",
+      "new": "10: 105",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Poxwalkers",
+      "field": "Punkte",
+      "old": "10: 65, 20: 130",
+      "new": "10: 65, 20: 140",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Rotigus",
+      "field": "Punkte",
+      "old": "1: 280",
+      "new": "1: 270",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Typhus",
+      "field": "Punkte",
+      "old": "1: 90",
+      "new": "1: 105",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Ahriman",
+      "field": "Punkte",
+      "old": "1: 105",
+      "new": "1: 95",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Chaos Vindicator",
+      "field": "Punkte",
+      "old": "1: 185",
+      "new": "1: 175",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Daemon Prince of Tzeentch",
+      "field": "Punkte",
+      "old": "1: 170",
+      "new": "1: 185",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Daemon Prince of Tzeentch with wings",
+      "field": "Punkte",
+      "old": "1: 170",
+      "new": "1: 160",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Exalted Sorcerer on Disc of Tzeentch",
+      "field": "Punkte",
+      "old": "1: 95",
+      "new": "1: 85",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Helbrute",
+      "field": "Punkte",
+      "old": "1: 110",
+      "new": "1: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Heldrake",
+      "field": "Punkte",
+      "old": "1: 175",
+      "new": "1: 160",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Infernal Master",
+      "field": "Punkte",
+      "old": "1: 105",
+      "new": "1: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Kairos Fateweaver",
+      "field": "Punkte",
+      "old": "1: 305",
+      "new": "1: 285",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Lord of Change",
+      "field": "Punkte",
+      "old": "1: 320",
+      "new": "1: 310",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Magnus the Red",
+      "field": "Punkte",
+      "old": "1: 455",
+      "new": "1: 440",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Pink Horrors",
+      "field": "Punkte",
+      "old": "10: 115",
+      "new": "10: 105",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Rubric Marines",
+      "field": "Punkte",
+      "old": "5: 115, 10: 210",
+      "new": "5: 105, 10: 190",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Scarab Occult Terminators",
+      "field": "Punkte",
+      "old": "5: 200, 10: 425",
+      "new": "5: 190, 10: 425",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Sorcerer",
+      "field": "Punkte",
+      "old": "1: 100",
+      "new": "1: 95",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Drazhar",
+      "field": "Punkte",
+      "old": "1: 85",
+      "new": "1: 80",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Hand of the Archon",
+      "field": "Punkte",
+      "old": "10: 115",
+      "new": "10: 110",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Kabalite Warriors",
+      "field": "Punkte",
+      "old": "10: 110",
+      "new": "10: 100",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Mandrakes",
+      "field": "Punkte",
+      "old": "5: 80, 10: 160",
+      "new": "5: 75, 10: 150",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Razorwing Jetfighter",
+      "field": "Punkte",
+      "old": "1: 170",
+      "new": "1: 155",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Scourges with Shardcarbines",
+      "field": "Punkte",
+      "old": "5: 75",
+      "new": "5: 70",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Drukhari",
+      "unit": "Voidraven Bomber",
+      "field": "Punkte",
+      "old": "1: 245",
+      "new": "1: 225",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Aberrants",
+      "field": "Punkte",
+      "old": "5: 140, 10: 280",
+      "new": "5: 150, 10: 300",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Abominant",
+      "field": "Punkte",
+      "old": "1: 85",
+      "new": "1: 95",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Cadian Shock Troops",
+      "field": "Punkte",
+      "old": "10: 70, 20: 145",
+      "new": "10: 65, 20: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Catachan Jungle Fighters",
+      "field": "Punkte",
+      "old": "10: 70, 20: 135",
+      "new": "10: 65, 20: 120",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Death Korps of Krieg",
+      "field": "Punkte",
+      "old": "10: 70, 20: 135",
+      "new": "10: 65, 20: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Hellhound",
+      "field": "Punkte",
+      "old": "1: 115",
+      "new": "1: 105",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Hippogriff AFV",
+      "field": "Punkte",
+      "old": "1: 70, 2: 140",
+      "new": "1: 70, 2: 130",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Leman Russ Commander",
+      "field": "Punkte",
+      "old": "1: 195",
+      "new": "1: 180",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Patriarch",
+      "field": "Punkte",
+      "old": "1: 80",
+      "new": "1: 85",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Primus",
+      "field": "Punkte",
+      "old": "1: 60",
+      "new": "1: 75",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Purestrain Genestealers",
+      "field": "Punkte",
+      "old": "5: 75, 10: 140",
+      "new": "5: 80, 10: 150",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Rogal Dorn Battle Tank",
+      "field": "Punkte",
+      "old": "1: 260",
+      "new": "1: 245",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Rogal Dorn Commander",
+      "field": "Punkte",
+      "old": "1: 290",
+      "new": "1: 275",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Celestian Insidiants",
+      "field": "Staffelpreis",
+      "old": "—",
+      "new": "ab 3. +10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Adepta Sororitas",
+      "unit": "Repentia Squad",
+      "field": "Staffelpreis",
+      "old": "—",
+      "new": "ab 3. +10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Astra Militarum",
+      "unit": "Militarum Tempestus Command Squad",
+      "field": "Staffelpreis",
+      "old": "ab 3. +10",
+      "new": "ab 3. +20",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Malignant Plaguecaster",
+      "field": "Staffelpreis",
+      "old": "—",
+      "new": "ab 3. +10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Death Guard",
+      "unit": "Myphitic Blight-hauler",
+      "field": "Staffelpreis",
+      "old": "—",
+      "new": "ab 3. +10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Thousand Sons",
+      "unit": "Daemon Prince of Tzeentch with wings",
+      "field": "Staffelpreis",
+      "old": "ab 2. +10",
+      "new": "ab 3. +20",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Chaos Cerastus Knight Acheron",
+      "field": "Waffe Acheron flame cannon",
+      "old": "A 2D6, S 8, AP -1",
+      "new": "A D6+6, S 10, AP -2",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Chaos Cerastus Knight Acheron",
+      "field": "Waffe ➤ Reaper chainfist - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Chaos Cerastus Knight Acheron",
+      "field": "Waffe ➤ Reaper chainfist - sweep",
+      "old": "A 12",
+      "new": "A 15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Chaos Cerastus Knight Castigator",
+      "field": "Waffe ➤ Tempest warblade - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Chaos Cerastus Knight Castigator",
+      "field": "Waffe ➤ Tempest warblade - sweep",
+      "old": "A 12",
+      "new": "A 15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Desecrator",
+      "field": "Waffe ➤ Reaper chainsword - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Desecrator",
+      "field": "Waffe ➤ Reaper chainsword - sweep",
+      "old": "A 12",
+      "new": "A 15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Desecrator",
+      "field": "Waffe ➤ Warpstrike claw - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Desecrator",
+      "field": "Waffe ➤ Warpstrike claw - sweep",
+      "old": "A 8",
+      "new": "A 10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Despoiler",
+      "field": "Waffe ➤ Reaper chainsword - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Despoiler",
+      "field": "Waffe ➤ Reaper chainsword - sweep",
+      "old": "A 12",
+      "new": "A 15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Despoiler",
+      "field": "Waffe ➤ Warpstrike claw - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Despoiler",
+      "field": "Waffe ➤ Warpstrike claw - sweep",
+      "old": "A 8",
+      "new": "A 10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Ruinator",
+      "field": "Waffe Darkflame lance",
+      "old": "AP -1",
+      "new": "AP -2",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Ruinator",
+      "field": "Waffe ➤ Fellbore - strike",
+      "old": "A 4",
+      "new": "A 5",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Ruinator",
+      "field": "Waffe ➤ Fellbore - sweep",
+      "old": "S 9",
+      "new": "S 10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Ruinator",
+      "field": "Waffe Terrorpulse missiles",
+      "old": "S 8, R 36\"",
+      "new": "S 10, R 18\"",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Tyrant",
+      "field": "Waffe ➤ Ectoplasma decimator - standard",
+      "old": "S 8",
+      "new": "S 9",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Tyrant",
+      "field": "Waffe ➤ Ectoplasma decimator - supercharge",
+      "old": "S 9",
+      "new": "S 10",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Chaos Knights",
+      "unit": "Knight Tyrant",
+      "field": "Waffe Darkflame cannon",
+      "old": "A 3D6, S 8, AP -1",
+      "new": "A D6+6, S 10, AP -2",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Aeldari",
+      "unit": "Wraithknight",
+      "field": "Waffe Heavy Wraithcannon",
+      "old": "A D3, D 2D6",
+      "new": "A 2, D D6+4",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Aeldari",
+      "unit": "Wraithknight",
+      "field": "Waffe Suncannon",
+      "old": "A D6+4",
+      "new": "A 8",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Aeldari",
+      "unit": "Wraithknight with Ghostglaive",
+      "field": "Waffe Heavy Wraithcannon",
+      "old": "A D3, D 2D6",
+      "new": "A 2, D D6+4",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Aberrants",
+      "field": "Waffe Aberrant weapons",
+      "old": "A 3",
+      "new": "A 4",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Abominant",
+      "field": "Waffe Power sledgehammer",
+      "old": "D D6+1",
+      "new": "D D3+3",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Acolyte Hybrids with Autopistols",
+      "field": "Waffe Heavy mining tool",
+      "old": "A 2",
+      "new": "A 3",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Patriarch",
+      "field": "Waffe Patriarch's claws",
+      "old": "D 2",
+      "new": "D 3",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Genestealer Cults",
+      "unit": "Purestrain Genestealers",
+      "field": "Waffe Cult claws and talons",
+      "old": "S 4",
+      "new": "S 6",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Symphonic Payload",
+      "field": "Enhancement-Punkte",
+      "old": "10",
+      "new": "15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Necromechanic",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "40",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Malevolent Heraldry",
+      "field": "Enhancement-Punkte",
+      "old": "30",
+      "new": "20",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Blade of Celerity",
+      "field": "Enhancement-Punkte",
+      "old": "35",
+      "new": "25",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Blessing of the Dark Master",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "30",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Blasphemous Engine",
+      "field": "Enhancement-Punkte",
+      "old": "35",
+      "new": "25",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Host of the Hybridised Pox",
+      "field": "Enhancement-Punkte",
+      "old": "40",
+      "new": "25",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Rejuvenating Swarm",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "30",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Cornucophagus",
+      "field": "Enhancement-Punkte",
+      "old": "35",
+      "new": "20",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Lord of Forbidden Lore",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Diabolic Savant",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "The Stave Abominus",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "15",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
+    {
+      "faction": "Alle",
+      "unit": "Curse of Life",
+      "field": "Enhancement-Punkte",
+      "old": "20",
+      "new": "30",
+      "source": "Wahapedia-Abgleich (Stand 2026-12-11 01:07:14)"
+    },
     {
       "faction": "Alle",
       "unit": "Handy-Ansicht",
@@ -977,5 +2185,5 @@
     "fixes": "assets/data/manual-fixes.json",
     "accepted": ".github/scripts/wahapedia-accepted.json"
   },
-  "dataUpdate": "Wahapedia-Abgleich 2026-11-19"
+  "dataUpdate": "Wahapedia-Abgleich 2026-12-11 01:07:14"
 }
